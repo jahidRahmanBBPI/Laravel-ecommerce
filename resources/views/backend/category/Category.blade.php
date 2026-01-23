@@ -22,7 +22,7 @@
                             <img src="{{ asset('uploads/category') }}/{{ $category->category_image }}" alt="">
                         </td>
                         <td>
-                            <a href="" class="btn btn-danger">Delete</a>
+                            <a data-link="{{ route('category.delete', $category->id) }}" class="btn btn-danger del">Delete</a>
                         </td>
                     </tr>
                     @endforeach
@@ -63,6 +63,41 @@
 @endsection
 
 @section('footer_script')
+<script>
+    $('.del').click(function(){
+        Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+        if (result.isConfirmed) {
+            let link = $(this).attr('data-link')
+            // alert(link)
+            window.location.href = link
+        }
+        });
+    });
+
+
+</script>
+
+@if (session('del'))
+<script>
+    Swal.fire({
+      title: "Deleted!",
+      text: '{{ session('del') }}',
+      icon: "success"
+    });
+</script>
+
+@endif
+
+
+
 @if (session('success'))
 <script>
     Swal.fire({

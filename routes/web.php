@@ -24,6 +24,9 @@ Route::post('/update/password',[UserController::class, 'update_password'])->midd
 // Category
 Route::get('/add/category',[CategoryController::class, 'add_category'])->name('add.category');
 Route::post('/store/category', [CategoryController::class, 'store_category'])->name('store.category');
+Route::get('/category/delete/{id}', [CategoryController::class, 'category_delete'])->name('category.delete');
+Route::get('/add/subcategory', [CategoryController::class, 'add_subcategory'])->name('add.subcategory');
+Route::post('store/subcategory', [CategoryController::class, 'store_subcategory'])->name('store.subcategory');
 
 
 
