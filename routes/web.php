@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\FrontendController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TagController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +29,19 @@ Route::post('/store/category', [CategoryController::class, 'store_category'])->n
 Route::get('/category/delete/{id}', [CategoryController::class, 'category_delete'])->name('category.delete');
 Route::get('/add/subcategory', [CategoryController::class, 'add_subcategory'])->name('add.subcategory');
 Route::post('store/subcategory', [CategoryController::class, 'store_subcategory'])->name('store.subcategory');
+
+// Tag
+Route::get('/add/tag',[TagController::class, 'add_tag'])->name('add.tag');
+Route::post('/store/tag', [TagController::class, 'store_tag'])->name('store.tag');
+Route::get('/delete/tag/{id}', [TagController::class, 'delete_tag'])->name('delete.tag');
+
+// Product
+Route::get('/add/product',[ProductController::class, 'add_product'])->name('add.product');
+
+
+
+
+
 
 
 

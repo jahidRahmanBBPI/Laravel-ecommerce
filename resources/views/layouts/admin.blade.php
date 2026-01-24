@@ -19,6 +19,10 @@
 	<link rel="stylesheet" href="{{ asset('frontend_assets') }}/css/demo_1/style.css">
   <!-- End layout styles -->
   <link rel="shortcut icon" href="{{ asset('frontend_assets') }}/images/favicon.png" />
+  {{-- selectize --}}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.15.2/css/selectize.default.min.css" integrity="sha512-pTaEn+6gF1IeWv3W1+7X7eM60TFu/agjgoHmYhAfLEU8Phuf6JKiiE8YmsNC0aCgQv4192s4Vai8YZ6VNM6vyQ==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  {{-- summer note --}}
+  <link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote.min.css" rel="stylesheet">
 </head>
 <body>
 	<div class="main-wrapper">
@@ -64,88 +68,83 @@
             </div>
           </li>
           <li class="nav-item">
-            <a href="../../pages/apps/chat.html" class="nav-link">
+            <a href="{{ route('add.tag') }}" class="nav-link">
               <i class="link-icon" data-feather="message-square"></i>
-              <span class="link-title">Chat</span>
+              <span class="link-title">Tag</span>
             </a>
           </li>
-          <li class="nav-item">
-            <a href="../../pages/apps/calendar.html" class="nav-link">
-              <i class="link-icon" data-feather="calendar"></i>
-              <span class="link-title">Calendar</span>
-            </a>
-          </li>
+
           <li class="nav-item nav-category">Components</li>
           <li class="nav-item">
             <a class="nav-link" data-toggle="collapse" href="#uiComponents" role="button" aria-expanded="false" aria-controls="uiComponents">
               <i class="link-icon" data-feather="feather"></i>
-              <span class="link-title">UI Kit</span>
+              <span class="link-title">Product</span>
               <i class="link-arrow" data-feather="chevron-down"></i>
             </a>
             <div class="collapse" id="uiComponents">
               <ul class="nav sub-menu">
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/alerts.html" class="nav-link">Alerts</a>
+                  <a href="{{ route('add.product') }}" class="nav-link">Add New Product</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/badges.html" class="nav-link">Badges</a>
+                  <a href="" class="nav-link">Badges</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/breadcrumbs.html" class="nav-link">Breadcrumbs</a>
+                  <a href="" class="nav-link">Breadcrumbs</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/buttons.html" class="nav-link">Buttons</a>
+                  <a href="" class="nav-link">Buttons</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/button-group.html" class="nav-link">Button group</a>
+                  <a href="" class="nav-link">Button group</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/cards.html" class="nav-link">Cards</a>
+                  <a href="" class="nav-link">Cards</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/carousel.html" class="nav-link">Carousel</a>
+                  <a href="" class="nav-link">Carousel</a>
                 </li>
                 <li class="nav-item">
-                    <a href="../../pages/ui-components/collapse.html" class="nav-link">Collapse</a>
+                    <a href="" class="nav-link">Collapse</a>
                   </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/dropdowns.html" class="nav-link">Dropdowns</a>
+                  <a href="" class="nav-link">Dropdowns</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/list-group.html" class="nav-link">List group</a>
+                  <a href="" class="nav-link">List group</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/media-object.html" class="nav-link">Media object</a>
+                  <a href="" class="nav-link">Media object</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/modal.html" class="nav-link">Modal</a>
+                  <a href="" class="nav-link">Modal</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/navs.html" class="nav-link">Navs</a>
+                  <a href="" class="nav-link">Navs</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/navbar.html" class="nav-link">Navbar</a>
+                  <a href="" class="nav-link">Navbar</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/pagination.html" class="nav-link">Pagination</a>
+                  <a href="" class="nav-link">Pagination</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/popover.html" class="nav-link">Popovers</a>
+                  <a href="" class="nav-link">Popovers</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/progress.html" class="nav-link">Progress</a>
+                  <a href="" class="nav-link">Progress</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/scrollbar.html" class="nav-link">Scrollbar</a>
+                  <a href="" class="nav-link">Scrollbar</a>
                 </li>
                 <li class="nav-item">
                   <a href="../../pages/ui-components/scrollspy.html" class="nav-link">Scrollspy</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/spinners.html" class="nav-link">Spinners</a>
+                  <a href="" class="nav-link">Spinners</a>
                 </li>
                 <li class="nav-item">
-                  <a href="../../pages/ui-components/tooltips.html" class="nav-link">Tooltips</a>
+                  <a href="" class="nav-link">Tooltips</a>
                 </li>
               </ul>
             </div>
@@ -639,6 +638,10 @@
 	<!-- endinject -->
 	<!-- custom js for this page -->
   <!-- end custom js for this page -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.15.2/js/selectize.min.js" integrity="sha512-IOebNkvA/HZjMM7MxL0NYeLYEalloZ8ckak+NDtOViP7oiYzG5vn6WVXyrJDiJPhl4yRdmNAG49iuLmhkUdVsQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
+
   @yield('footer_script')
 </body>
 </html>
