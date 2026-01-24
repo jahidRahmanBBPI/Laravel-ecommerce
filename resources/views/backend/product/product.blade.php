@@ -7,7 +7,7 @@
                 <h3>Add New Product</h3>
             </div>
             <div class="card-body">
-                <form action="" method="post">
+                <form action="{{ route('store.product') }}" method="post" enctype="multipart/form-data">
                 @csrf
                 <div class="row">
                     <div class="col-lg-4">
@@ -24,7 +24,7 @@
                     <div class="col-lg-4">
                         <div class="mb-3">
                             <label class="form-label">Select Subcategory</label>
-                            <select name="category_id" id="" class="form-control">
+                            <select name="subcategory_id" id="" class="form-control">
                                 <option value="">Select Subategory</option>
                                 @foreach ($subcategories as $subcategory)
                                 <option value="{{ $subcategory->id }}">{{ $subcategory->subcategory_name }}</option>
@@ -35,7 +35,7 @@
                     <div class="col-lg-4">
                         <div class="mb-3">
                             <label class="form-label">Select tags</label>
-                            <select id="select-gear" class="demo-default" multiple placeholder="Select gear...">
+                            <select id="select-gear" name="tag_id[]" class="demo-default" multiple placeholder="Select gear...">
                             <option value="">Select gear...</option>
                             <optgroup label="Select Tags">
                                 @foreach ($tags as $tag)
@@ -51,7 +51,19 @@
                             <input type="text" name="product_name" class="form-control">
                         </div>
                     </div>
-                    <div class="col-lg-8">
+                    <div class="col-lg-4">
+                        <div class="mb-3">
+                            <label for="" class="form-label">Product Price</label>
+                            <input type="text" name="price" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="mb-3">
+                            <label for="" class="form-label">Product Discount</label>
+                            <input type="text" name="discount" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
                         <div class="mb-3">
                             <label for="" class="form-label">Short description</label>
                             <input type="text" name="short_desp" class="form-control">
@@ -60,7 +72,24 @@
                     <div class="col-lg-12">
                         <div class="mb-3">
                             <label for="" class="form-label">Long Description</label>
-                            <input type="text" name="long_desp" class="form-control">
+                            <textarea id="summernote" type="text" name="long_desp" cols="30" rows="10" class="form-control"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="mb-3">
+                            <label for="" class="form-label">Preview</label>
+                            <input type="file" name="preview" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="mb-3">
+                            <label for="" class="form-label">Gallery</label>
+                            <input type="file" name="gallery" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 m-auto">
+                        <div class="mb-3 mt-5">
+                            <button class="btn btn-primary form-control">Add Product</button>
                         </div>
                     </div>
                 </div>
@@ -72,5 +101,13 @@
 @endsection
 
 @section('footer_script')
-    <script>$('#select-gear').selectize({ sortField: 'text' })</script>
+    <script>
+        $('#select-gear').selectize({ sortField: 'text' })
+
+        $(document).ready(function() {
+            $('#summernote').summernote();
+        });
+    </script>
+
+
 @endsection

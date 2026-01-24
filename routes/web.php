@@ -37,6 +37,7 @@ Route::get('/delete/tag/{id}', [TagController::class, 'delete_tag'])->name('dele
 
 // Product
 Route::get('/add/product',[ProductController::class, 'add_product'])->name('add.product');
+Route::post('/store/product',[ProductController::class, 'store_product'])->name('store.product');
 
 
 
